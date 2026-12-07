@@ -32,28 +32,46 @@ class ProductService with LoggerMixin {
     return [];
   }
 
-  Future<void> productDetail({required int productID}) async {
+  Future<ProductItemModel?> productDetail({required int productID}) async {
     try {
       final Response response = await _dio.get("/products/$productID");
-      final data = response.data;
+      final rawData = response.data;
+      final data = Map.from(rawData as Map).cast<String, dynamic>();
       log("productDetail: $data");
+      return ProductItemModel.fromJson(data);
     } on DioException catch (e, stackTrace) {
       log("productDetail ERROR: $e");
       log("productDetail stackTrace: $stackTrace");
     }
+    return null;
   }
 
-  Future<void> productSearch({required String query}) async {
+  Future<List<ProductItemModel>?> productSearch({
+    required String query,
+    CancelToken? cancelToken,
+  }) async {
     try {
       final Response response = await _dio.get(
         "/products/search",
         queryParameters: {"q": query},
+        cancelToken: cancelToken,
       );
+
       final data = response.data;
-      log("productSearch: $data");
+      final productData = Map.from(data).cast<String, dynamic>();
+
+      final products = List.from(
+        productData["products"] as List,
+      ).cast<Map<String, dynamic>>();
+
+      return products.map(ProductItemModel.fromJson).toList();
     } on DioException catch (e, stackTrace) {
+      if (e.type == DioExceptionType.cancel) return null;
+
       log("productSearch ERROR: $e");
       log("productSearch stackTrace: $stackTrace");
     }
+
+    return null;
   }
 }

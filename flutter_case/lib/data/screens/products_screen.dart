@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_case/data/components/custom_search_bar.dart';
 import 'package:flutter_case/data/components/detail_product_bottom_sheet.dart';
 import 'package:flutter_case/data/models/base/product_item_model.dart';
 import 'package:flutter_case/data/models/view/product_screen_view_model.dart';
+import 'package:go_router/go_router.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 
 class ProductsScreen extends StatefulWidget {
@@ -18,9 +20,18 @@ class _ProductsScreenState extends ProductScreenViewModel {
       appBar: AppBar(
         title: const Text("Mini Ürün Kataloğu"),
         centerTitle: true,
+        actions: [
+          IconButton(
+            onPressed: () {
+              context.push("/favourites");
+            },
+            icon: const Icon(Icons.favorite_outline_sharp),
+          ),
+        ],
       ),
       body: Column(
         children: [
+          const Padding(padding: EdgeInsets.all(8.0), child: CustomSearchBar()),
           Expanded(
             child: RefreshIndicator(
               onRefresh: () async => refresh(),
@@ -58,7 +69,7 @@ class _ProductsScreenState extends ProductScreenViewModel {
           borderRadius: BorderRadius.circular(12),
           clipBehavior: Clip.hardEdge,
           child: ListTile(
-            onTap: () async => await openBottomDetailSheet(context, item),
+            onTap: () async => await openBottomDetailSheet(context, item.id),
             contentPadding: const EdgeInsets.symmetric(
               horizontal: 12,
               vertical: 6,
@@ -104,13 +115,10 @@ class _ProductsScreenState extends ProductScreenViewModel {
     );
   }
 
-  Future<void> openBottomDetailSheet(
-    BuildContext context,
-    ProductItemModel item,
-  ) async {
+  Future<void> openBottomDetailSheet(BuildContext context, int? id) async {
     return showDialog(
       context: context,
-      builder: (context) => DetailProductBottomSheet(item: item),
+      builder: (context) => DetailProductBottomSheet(id: id),
     );
   }
 }

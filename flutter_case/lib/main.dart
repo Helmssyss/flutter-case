@@ -1,15 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_case/data/core/utils/page_router.dart';
-import 'package:flutter_case/data/providers/settings_provider.dart';
+import 'package:flutter_case/data/providers/favourite_provider.dart';
+import 'package:flutter_case/hive_registrar.g.dart';
 import 'package:hive_ce_flutter/adapters.dart';
 import 'package:provider/provider.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Hive.initFlutter();
+  Hive.registerAdapters();
+  final FavouriteProvider favProvider = FavouriteProvider();
+  await favProvider.cacheLoad();
   runApp(
-    ChangeNotifierProvider<SettingsProvider>(
-      create: (context) => SettingsProvider(),
+    ChangeNotifierProvider<FavouriteProvider>.value(
+      value: favProvider,
       child: const FlutterCaseApplication(),
     ),
   );
@@ -34,12 +38,6 @@ class _FlutterCaseApplicationState extends State<FlutterCaseApplication> {
 
   @override
   Widget build(BuildContext context) {
-    return Selector<SettingsProvider, ThemeMode>(
-      selector: (p0, p1) => p1.themeMode,
-      builder: (context, themeMode, child) => MaterialApp.router(
-        themeMode: themeMode,
-        routerConfig: pageRouter.routerConfig,
-      ),
-    );
+    return MaterialApp.router(routerConfig: pageRouter.routerConfig);
   }
 }

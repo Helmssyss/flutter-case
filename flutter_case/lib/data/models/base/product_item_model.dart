@@ -1,11 +1,25 @@
+import 'package:hive_ce/hive.dart';
+
+part 'product_item_model.g.dart';
+
+@HiveType(typeId: 0)
 class ProductItemModel {
+  @HiveField(0)
   int? id;
+
+  @HiveField(1)
   String? title;
   String? description;
   String? category;
+
+  @HiveField(2)
   double? price;
+
   double? discountPercentage;
+
+  @HiveField(3)
   double? rating;
+
   int? stock;
   List<String>? tags;
   String? brand;
@@ -19,7 +33,10 @@ class ProductItemModel {
   String? returnPolicy;
   int? minimumOrderQuantity;
   Meta? meta;
+
+  @HiveField(4)
   String? thumbnail;
+
   List<String>? images;
 
   ProductItemModel({

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_case/data/screens/favourite_products_screen.dart';
 import 'package:flutter_case/data/screens/products_screen.dart';
 import 'package:flutter_case/data/screens/splash_screen.dart';
 import 'package:go_router/go_router.dart';
@@ -25,6 +26,10 @@ class PageRouter {
         GoRoute(
           path: "/products",
           builder: (context, state) => const ProductsScreen(),
+        ),
+        GoRoute(
+          path: "/favourites",
+          builder: (context, state) => const FavouriteProductsScreen(),
         ),
       ],
     );
