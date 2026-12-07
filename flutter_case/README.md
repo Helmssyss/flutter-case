@@ -1,6 +1,6 @@
 # Product App
 
-DummyJSON API kullanılarak Flutter ile geliştirilen ürün listeleme uygulaması. Kullanıcılar ürünleri görüntüleyebilir, ürün detaylarını inceleyebilir ve beğendikleri ürünleri favorilerine ekleyebilir.
+DummyJSON API kullanılarak Flutter ile geliştirilen ürün listeleme uygulaması. Kullanıcılar ürünleri görüntüleyebilir, ürün arayabilir, ürün detaylarını inceleyebilir ve beğendikleri ürünleri favorilerine ekleyebilir.
 
 ## Özellikler
 
